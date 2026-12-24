@@ -1,0 +1,34 @@
+Stockfish 19 Lite (single-threaded) — WebAssembly build
+========================================================
+
+Files
+-----
+  stockfish-19-lite-single.js    Web Worker / UCI glue
+  stockfish-19-lite-single.wasm  engine
+  COPYING.txt                    GNU General Public License v3
+
+Provenance
+----------
+Taken unmodified from the npm package `stockfish` version 19.0.2
+(https://www.npmjs.com/package/stockfish), files `src/stockfish-19-lite-single.js`
+and `src/stockfish-19-lite-single.wasm`.
+
+That package is built from the official Stockfish source, tag `sf_19`:
+  https://github.com/official-stockfish/Stockfish/tree/sf_19
+
+"Lite" means the small neural network (NNUE) is used; "single" means no
+shared-memory threads, so no cross-origin isolation headers are required and
+the engine runs on any static host.
+
+Licence
+-------
+Stockfish is free software under the GNU General Public License v3. The full
+text is in COPYING.txt. The engine runs inside the page as a Web Worker, so the
+JavaScript that talks to it (src/core/stockfishWorker.ts) is original ChessX
+code, not a derivative of Stockfish.
+
+The source of the exact binary shipped here is the npm tarball above; the
+upstream source is the `sf_19` tag of the Stockfish repository. To rebuild:
+check out `sf_19`, install Emscripten, and run the project's
+`src/Makefile_js` build with the `lite` and `single` flags, then drop the two
+output files in this folder under the names above.
